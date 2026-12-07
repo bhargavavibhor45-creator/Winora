@@ -1,2 +1,3 @@
-/api/*  https://winora-xx6y.netlify.app/  200
-/*      /index.html                                        200
+/api/*        https://winora-ekq1.onrender.com/api/:splat   200
+/socket.io/*  https://winora-ekq1.onrender.com/socket.io/:splat  200
+/*            /index.html                                   200

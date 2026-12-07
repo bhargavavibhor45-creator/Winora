@@ -6,7 +6,7 @@ let socket = null;
 
 export function getSocket() {
   if (!socket) {
-    socket = io({ autoConnect: true, transports: ["websocket", "polling"] });
+    socket = io(import.meta.env.VITE_SOCKET_URL || (import.meta.env.PROD ? "https://winora-ekq1.onrender.com" : undefined), { autoConnect: true, transports: ["websocket", "polling"] });
   }
   return socket;
 }

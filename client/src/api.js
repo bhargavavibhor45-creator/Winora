@@ -27,8 +27,12 @@ async function request(path, { method = "GET", body, raw = false } = {}) {
     return res;
   }
 
-  const data = await res.json().catch(() => ({}));
+  let data = await res.json().catch(() => null);
+  if (data === null && res.ok) {
+    throw new Error("Unexpected non-JSON response from server");
+  }
   if (!res.ok) {
+    data = data || {};
     const message = data.message || `Request failed (${res.status})`;
     const err = new Error(message);
     err.status = res.status;
